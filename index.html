@@ -258,7 +258,7 @@ const PRODUCTS = [
     v: 2,
     name: "Serum",
     size: "30 ml",
-    sub: "Basic hydrating serum. No essential oils, floral waters or extracts",
+    sub: "Basic hydrating serum. No essential oils or extracts",
     steps: [
       { title: "Step 1 · Small cup", note: "Stir until smooth with no clumps.", items: [
         { name: "Vegetable glycerin", buy: "glycerin", amt: "⅛ tsp" },
@@ -266,7 +266,7 @@ const PRODUCTS = [
         { name: "HA HMW powder", buy: "hmwha", amt: "1/16 tsp", hint: "Level. Gives the silky gel texture", need: true }
       ]},
       { title: "Step 2 · Water", note: "Whisk the Step 1 mix in.", items: [
-        { name: "Distilled water", buy: "distilled", amt: "5 tsp + ½", ml: "27.5 ml", hint: "Not rose water", need: true },
+        { name: "Rose water", buy: "rose", amt: "5 tsp + ½", ml: "27.5 ml", hint: "Pure rose hydrosol, no added fragrance" },
         { task: true, name: "Rest 30 minutes for the HA to thicken", timer: 30 }
       ]},
       { title: "Step 3 · Powders", note: "Stir until clear.", items: [
@@ -482,7 +482,7 @@ const SHOP = [
   { g: "r", id: "jojoba",    name: "Jojoba Oil Organic", size: "50 ml", price: 9.90, forP: "Day + night oil", url: "productid972" },
   { g: "r", id: "hemisq",    name: "Hemisqualane", size: "50 ml", price: 10.00, forP: "Day oil", url: "hemisqualane-clear" },
   { g: "r", id: "copper",    name: "Copper Tripeptide (GHK-Cu)", size: "5 g", price: 20.00, forP: "Copper serum", url: "tego-pep-4-17-anti-ageing-peptide-copy" },
-  { g: "i", id: "distilled", name: "Distilled water", size: "", price: null, forP: "Serum · supermarket or chemist", url: null },
+  { g: "r", id: "distilled", name: "Distilled water", size: "", price: null, forP: "Copper serum · supermarket", url: null },
   { g: "r", id: "aha",       name: "AHA PhytoFruit Mix", size: "50 ml", price: 29.00, forP: "Toner", url: "productid964" },
   { g: "r", id: "kakadu",    name: "Kakadu Plum Botanical Extract", size: "100 ml", price: 18.00, forP: "Toner", url: "productid1212" },
   { g: "r", id: "horsechest",name: "Horse Chestnut Liquid Extract", size: "50 ml", price: 11.20, forP: "Toner", url: "productid1409" },
