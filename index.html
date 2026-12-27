@@ -219,7 +219,7 @@
   @media print {
     body { background: #fff; }
     .actions, .timer, details.history, .progress, .progress-label { display: none; }
-    main { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; }
+    main { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; }
   }
 </style>
 </head>
@@ -235,7 +235,7 @@
 <section class="shop">
   <div class="product">
     <div class="p-head"><h2>Still to buy</h2><span class="size">For these recipes</span></div>
-    <div class="p-sub">In the recipes but not bought yet. Tick to move to your to-buy list.</div>
+    <div class="p-sub">For the serum. Not bought yet. Tick to move to your to-buy list.</div>
     <div id="ideas"></div>
     <div class="shop-note">Also get pH strips (pharmacy or eBay) — Escentials doesn't sell them.</div>
   </div>
@@ -254,10 +254,48 @@
 <script>
 const PRODUCTS = [
   {
+    id: "serum",
+    v: 2,
+    name: "Serum",
+    size: "30 ml",
+    sub: "Basic hydrating serum. No essential oils, floral waters or extracts",
+    steps: [
+      { title: "Step 1 · Small cup", note: "Stir until smooth with no clumps.", items: [
+        { name: "Vegetable glycerin", buy: "glycerin", amt: "⅛ tsp" },
+        { name: "NATURAGARD ECT", buy: "naturagard", amt: "1/16 tsp" },
+        { name: "HA HMW powder", buy: "hmwha", amt: "1/16 tsp", hint: "Level. Gives the silky gel texture", need: true }
+      ]},
+      { title: "Step 2 · Water", note: "Whisk the Step 1 mix in.", items: [
+        { name: "Distilled water", buy: "distilled", amt: "5 tsp + ½", ml: "27.5 ml", hint: "Not rose water", need: true },
+        { task: true, name: "Rest 30 minutes for the HA to thicken", timer: 30 }
+      ]},
+      { title: "Step 3 · Powders", note: "Stir until clear.", items: [
+        { name: "Niacinamide powder", buy: "niacin", amt: "¼ tsp", hint: "Level. About 2%" },
+        { name: "Panthenol powder", buy: "panthenol", amt: "1/16 tsp", hint: "Level" }
+      ]},
+      { title: "Step 4 · Preservative", items: [
+        { name: "Leucidal SF Complete", buy: "leucidal", amt: "⅛ + 1/16 tsp" },
+        { task: true, name: "Check pH 5.0–5.5" }
+      ]}
+    ]
+  },
+  {
+    id: "faceoil",
+    name: "Face Oil",
+    size: "30 ml",
+    sub: "One simple oil. No essential oils or nut oils",
+    steps: [
+      { title: "Oils", note: "Dry bottle. Add both and shake.", items: [
+        { name: "Jojoba oil", buy: "jojoba", amt: "4 tsp", ml: "20 ml" },
+        { name: "Hemisqualane", buy: "hemisq", amt: "2 tsp + ¼", ml: "11.25 ml" }
+      ]}
+    ]
+  },
+  {
     id: "toner",
     name: "Toner",
     size: "30 ml",
-    sub: "Gentle AHA toner for sensitive, acne-prone skin",
+    sub: "Paused for now. Gentle AHA toner for sensitive, acne-prone skin",
     steps: [
       { title: "Step 1 · Base", items: [
         { name: "Rose water", buy: "rose", amt: "3 tsp", ml: "15 ml" },
@@ -277,45 +315,10 @@ const PRODUCTS = [
     ]
   },
   {
-    id: "serum",
-    name: "Serum",
-    size: "30 ml",
-    sub: "Hydrating, soothing serum for sensitive, acne-prone skin",
-    steps: [
-      { title: "Step 1 · Small cup", note: "Stir until smooth with no clumps.", items: [
-        { name: "Vegetable glycerin", buy: "glycerin", amt: "⅛ tsp" },
-        { name: "NATURAGARD ECT", buy: "naturagard", amt: "1/16 tsp" },
-        { name: "HA LMW powder", buy: "halmw", amt: "1/32 tsp", hint: "Level. Use 1/16 until HMW arrives" },
-        { name: "HA HMW powder", buy: "hmwha", amt: "1/32 tsp", hint: "Need to buy. Gives the silky gel texture", need: true }
-      ]},
-      { title: "Step 2 · Water", note: "Whisk the Step 1 mix into the waters.", items: [
-        { name: "Rose water", buy: "rose", amt: "2 tsp + ½", ml: "12.5 ml" },
-        { name: "Chamomile hydrosol", buy: "chamhyd", amt: "2 tsp + ¼", ml: "11.25 ml", hint: "Roman, Anthemis nobilis" },
-        { task: true, name: "Rest 30 minutes for the HA to thicken", timer: 30 }
-      ]},
-      { title: "Step 3 · Powders", note: "Stir until clear.", items: [
-        { name: "Niacinamide powder", buy: "niacin", amt: "¼ + ⅛ tsp", hint: "Level" },
-        { name: "Panthenol powder", buy: "panthenol", amt: "1/16 tsp", hint: "Level" },
-        { name: "Aloe powder 200:1", buy: "aloe", amt: "1/32 tsp", hint: "Level" },
-        { name: "Alpha arbutin", buy: "arbutin", amt: "⅛ + 1/32 tsp", hint: "Need to buy. Brightening, fades marks", need: true }
-      ]},
-      { title: "Step 4 · Liquids", items: [
-        { name: "Hydrolysed HA liquid", buy: "hahyd", amt: "⅛ tsp" },
-        { name: "Pea protein", buy: "pea", amt: "⅛ tsp" },
-        { name: "Jojoba protein", buy: "jojprot", amt: "⅛ tsp" },
-        { name: "CitruStem", buy: "citrustem", amt: "⅛ tsp" },
-        { name: "Licorice root extract", buy: "licorice", amt: "⅛ tsp", hint: "Need to buy. Calms redness, brightens", need: true }
-      ]},
-      { title: "Step 5 · Preservative", items: [
-        { name: "Leucidal SF Complete", buy: "leucidal", amt: "⅛ + 1/16 tsp" }
-      ]}
-    ]
-  },
-  {
     id: "copper",
     name: "Copper Serum",
     size: "30 ml",
-    sub: "Night repair serum. Not on AHA nights",
+    sub: "Paused for now. Night repair serum. Not on AHA nights",
     steps: [
       { title: "Step 1 · Small cup", note: "Stir until smooth with no clumps.", items: [
         { name: "Vegetable glycerin", buy: "glycerin", amt: "⅛ tsp" },
@@ -336,52 +339,6 @@ const PRODUCTS = [
         { task: true, name: "Check pH 5.5–6.0. Too low? Drops of baking soda water" }
       ]}
     ]
-  },
-  {
-    id: "dayoil",
-    name: "Day Oil",
-    size: "30 ml",
-    sub: "Light barrier oil for sensitive, acne-prone skin",
-    steps: [
-      { title: "Oils · Biggest first", items: [
-        { name: "Jojoba oil", buy: "jojoba", amt: "3 tsp", ml: "15 ml" },
-        { name: "Hemisqualane", buy: "hemisq", amt: "1 tsp", ml: "5 ml" },
-        { name: "Tamanu oil", buy: "tamanu", amt: "½ + ¼ tsp", ml: "3.75 ml" },
-        { name: "Argan oil", buy: "argan", amt: "½ tsp", ml: "2.5 ml" },
-        { name: "Evening primrose oil", buy: "epo", amt: "½ tsp", ml: "2.5 ml" },
-        { name: "Kiwi seed oil", buy: "kiwi", amt: "¼ tsp", ml: "1.25 ml" },
-        { name: "Sea buckthorn oil", buy: "seabuck", amt: "1/16 tsp" },
-        { name: "Bakuchiol", buy: "bakuchiol", amt: "1/16 tsp" },
-        { name: "Vitamin E", buy: "vite", amt: "1/16 tsp" }
-      ]},
-      { title: "Extras", items: [
-        { name: "Blue chamomile essential oil", buy: "bluecham", amt: "2 drops", hint: "German, Matricaria" },
-        { name: "Pearl powder (micronised)", buy: "pearl", amt: "1/32 tsp" }
-      ]}
-    ]
-  },
-  {
-    id: "nightoil",
-    name: "Night Oil",
-    size: "30 ml",
-    sub: "Richer repair oil for sensitive, acne-prone skin",
-    steps: [
-      { title: "Oils · Biggest first", items: [
-        { name: "Jojoba oil", buy: "jojoba", amt: "2 tsp + ¼", ml: "11.25 ml", hint: "Out of argan? Add another ½ + ¼" },
-        { name: "Rosehip oil", buy: "rosehip", amt: "1 tsp", ml: "5 ml" },
-        { name: "Tamanu oil", buy: "tamanu", amt: "½ + ¼ tsp", ml: "3.75 ml" },
-        { name: "Argan oil", buy: "argan", amt: "½ + ¼ tsp", ml: "3.75 ml" },
-        { name: "Evening primrose oil", buy: "epo", amt: "½ + ¼ tsp", ml: "3.75 ml" },
-        { name: "Cacay oil", buy: "cacay", amt: "½ tsp", ml: "2.5 ml" },
-        { name: "Sea buckthorn oil", buy: "seabuck", amt: "1/16 tsp" },
-        { name: "Bakuchiol", buy: "bakuchiol", amt: "1/16 tsp" },
-        { name: "Vitamin E (T50)", buy: "vite", amt: "1/16 tsp" }
-      ]},
-      { title: "Extras", items: [
-        { name: "Frankincense essential oil", buy: "frank", amt: "2 drops" },
-        { name: "Helichrysum essential oil", buy: "heli", amt: "1 drop" }
-      ]}
-    ]
   }
 ];
 
@@ -397,7 +354,7 @@ const fmt = d => new Date(d + "T00:00").toLocaleDateString("en-AU", { day: "nume
 const addMonths = (d, m) => { const x = new Date(d + "T00:00"); x.setMonth(x.getMonth() + m); return iso(x); };
 
 function render(p) {
-  const state = store.get("bb-" + p.id, { checked: {}, date: today(), batch: "", notes: "" });
+  const state = store.get("bb-" + p.id + (p.v || ""), { checked: {}, date: today(), batch: "", notes: "" });
   const history = store.get("bb-hist-" + p.id, []);
   const el = document.createElement("section");
   el.className = "product";
@@ -438,7 +395,7 @@ function render(p) {
     <details class="history"><summary>Batch history (${history.length})</summary><div class="hist"></div></details>
   `;
 
-  const save = () => store.set("bb-" + p.id, state);
+  const save = () => store.set("bb-" + p.id + (p.v || ""), state);
   const update = () => {
     const done = Object.values(state.checked).filter(Boolean).length;
     el.querySelector(".progress span").style.width = (done / total * 100) + "%";
@@ -520,39 +477,19 @@ const SHOP = [
   { g: "r", id: "chamhyd",   name: "Chamomile Hydrosol", size: "100 ml", price: 6.00, forP: "Serum", url: "chamomile-hydrosol-organic" },
   { g: "r", id: "niacin",    name: "Niacinamide (Vitamin B3)", size: "100 g", price: 14.00, forP: "Serum", url: "productid988" },
   { g: "r", id: "panthenol", name: "Panthenol Powder (B5)", size: "100 g", price: 14.00, forP: "Serum + copper serum", url: "productid875" },
-  { g: "r", id: "aloe",      name: "Aloe Vera Powder Organic", size: "25 g", price: 26.00, forP: "Serum · check it's 200:1", url: "productid784" },
   { g: "r", id: "hahyd",     name: "Hydrolysed Hyaluronic Acid", size: "50 ml", price: 23.00, forP: "Serum", url: "productid1033" },
-  { g: "r", id: "pea",       name: "Pea Protein Peptide", size: "50 ml", price: 18.00, forP: "Serum", url: "pea-protein-peptide" },
-  { g: "r", id: "jojprot",   name: "Jojoba Protein Hydrolised", size: "50 ml", price: 16.00, forP: "Serum", url: "productid1602" },
-  { g: "r", id: "citrustem", name: "CitruStem", size: "", price: null, forP: "Serum", url: null },
   { g: "r", id: "leucidal",  name: "Leucidal SF Complete", size: "50 ml", price: 17.00, forP: "Serum", url: "leucidal-sf-complete" },
   { g: "r", id: "jojoba",    name: "Jojoba Oil Organic", size: "50 ml", price: 9.90, forP: "Day + night oil", url: "productid972" },
   { g: "r", id: "hemisq",    name: "Hemisqualane", size: "50 ml", price: 10.00, forP: "Day oil", url: "hemisqualane-clear" },
-  { g: "r", id: "tamanu",    name: "Tamanu Oil Organic", size: "100 ml", price: 19.00, forP: "Day + night oil", url: "productid1715" },
-  { g: "r", id: "argan",     name: "Argan Oil", size: "", price: null, forP: "Day + night oil", url: null },
-  { g: "r", id: "epo",       name: "Evening Primrose Oil", size: "100 ml", price: 13.50, forP: "Day + night oil", url: "productid864" },
-  { g: "r", id: "kiwi",      name: "Kiwi Seed Oil", size: "50 ml", price: 23.40, forP: "Day oil", url: "productid1299" },
-  { g: "r", id: "seabuck",   name: "Seabuckthorn Seed Oil", size: "50 ml", price: 14.00, forP: "Day + night oil · seed is less orange than fruit", url: "productid1028" },
-  { g: "r", id: "bakuchiol", name: "Bakuchiol (pure, filtered)", size: "5 ml", price: 46.00, forP: "Day + night oil · not the 1% in squalane", url: "bakuchiol-oil-light" },
-  { g: "r", id: "vite",      name: "Vitamin E Natural T50", size: "50 ml", price: 16.50, forP: "Day + night oil", url: "productid74" },
-  { g: "r", id: "bluecham",  name: "Chamomile Blue Essential Oil", size: "5 ml", price: 19.00, forP: "Day oil", url: "productid372" },
-  { g: "r", id: "carrot",    name: "Carrot Seed Essential Oil", size: "18 ml", price: 11.00, forP: "Day oil", url: "productid365" },
-  { g: "r", id: "pearl",     name: "Pearl Powder", size: "25 g", price: 38.00, forP: "Day oil", url: "productid1633" },
-  { g: "r", id: "rosehip",   name: "Rosehip Seed Oil Virgin", size: "100 ml", price: 17.00, forP: "Night oil", url: "rosehip-virgin" },
-  { g: "r", id: "cacay",     name: "Cacay Oil", size: "50 ml", price: 20.00, forP: "Night oil", url: "cacay-oil" },
   { g: "r", id: "copper",    name: "Copper Tripeptide (GHK-Cu)", size: "5 g", price: 20.00, forP: "Copper serum", url: "tego-pep-4-17-anti-ageing-peptide-copy" },
-  { g: "r", id: "distilled", name: "Distilled water", size: "", price: null, forP: "Copper serum · supermarket", url: null },
+  { g: "i", id: "distilled", name: "Distilled water", size: "", price: null, forP: "Serum · supermarket or chemist", url: null },
   { g: "r", id: "aha",       name: "AHA PhytoFruit Mix", size: "50 ml", price: 29.00, forP: "Toner", url: "productid964" },
   { g: "r", id: "kakadu",    name: "Kakadu Plum Botanical Extract", size: "100 ml", price: 18.00, forP: "Toner", url: "productid1212" },
   { g: "r", id: "horsechest",name: "Horse Chestnut Liquid Extract", size: "50 ml", price: 11.20, forP: "Toner", url: "productid1409" },
-  { g: "r", id: "frank",     name: "Frankincense Essential Oil", size: "18 ml", price: 9.60, forP: "Night oil", url: "frankincense-essential-oil-india" },
-  { g: "r", id: "heli",      name: "Helichrysum Essential Oil", size: "18 ml", price: 17.00, forP: "Night oil", url: "productid948" },
   // Ideas: new ingredients
-  { g: "i", id: "arbutin",  name: "Alpha Arbutin Powder", size: "5 g",   price: 23.00, forP: "Serum · brightening, fades marks", url: "productid1634" },
-  { g: "i", id: "licorice", name: "Licorice Root Extract", size: "50 ml", price: 9.00,  forP: "Serum · calms redness, brightens", url: "licorice-root-extract" },
-  { g: "i", id: "greentea", name: "Green Tea Extract Organic", size: "50 ml", price: 9.00, forP: "Toner · antioxidant, calms breakouts", url: "productid997" },
+  { g: "r", id: "greentea", name: "Green Tea Extract Organic", size: "50 ml", price: 9.00, forP: "Toner · antioxidant, calms breakouts", url: "productid997" },
   { g: "i", id: "hmwha",    name: "Hyaluronic Acid Powder HMW", size: "25 g", price: 24.00, forP: "Serum · thicker, silky texture", url: "hyaluronic-powder-gelling" },
-  { g: "i", id: "gotukola", name: "Gotu Kola (Centella) Extract", size: "50 ml", price: 9.00, forP: "Toner · soothes redness, barrier", url: "productid1397", oos: true },
+  { g: "r", id: "gotukola", name: "Gotu Kola (Centella) Extract", size: "50 ml", price: 9.00, forP: "Toner · soothes redness, barrier", url: "productid1397", oos: true },
 ];
 
 (function shop() {
